@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru" data-theme="light">
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,7 @@ html_content = """<!DOCTYPE html>
     <style>
         /* Apple iOS 18 & Glassmorphism Design System - Supporting Light/Dark Themes */
         :root {
-            /* Light Mode Default Theme (orqa fon oq bo'lsin) */
+            /* Light Mode Default Theme (orqa fon oq) */
             --bg-color: #F2F2F7;
             --bg-gradient: radial-gradient(circle at 50% 0%, #E8F5E9 0%, #FFFFFF 65%, #F2F2F7 100%);
             --glass-bg: rgba(255, 255, 255, 0.75);
@@ -382,12 +382,14 @@ html_content = """<!DOCTYPE html>
 </head>
 <body>
 
+    <!-- Top iOS Header with Logo, Day/Night Mode switcher and point indicator -->
     <header>
         <div style="display: flex; align-items: center; gap: 8px;">
             <div style="width: 32px; height: 32px; background: #34C759; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">🌿</div>
             <h1>ЭкоБерег</h1>
         </div>
         <div class="header-actions">
+            <!-- Day/Night mode toggler button -->
             <button id="theme-toggle" class="theme-toggle-btn" aria-label="Смена темы" onclick="toggleTheme()">
                 ☀️
             </button>
@@ -398,8 +400,10 @@ html_content = """<!DOCTYPE html>
         </div>
     </header>
 
+    <!-- Main Views Area -->
     <main>
         
+        <!-- Tab 1: Home (Dafshbord) -->
         <section id="view-home" class="view active">
             <div class="glass-panel greeting-card">
                 <h2>Привет, Расул!</h2>
@@ -429,6 +433,7 @@ html_content = """<!DOCTYPE html>
             </div>
         </section>
 
+        <!-- Tab 2: Map -->
         <section id="view-map" class="view">
             <h2 style="margin-bottom: 20px;">Карта Енисея</h2>
             <div class="glass-panel" style="height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; gap: 16px;">
@@ -439,14 +444,17 @@ html_content = """<!DOCTYPE html>
             </div>
         </section>
 
+        <!-- Tab 3: Points and Levels (NEWLY DESIGNED PUNKTLAR BO'LIMI) -->
         <section id="view-points" class="view">
             <h2 style="margin-bottom: 20px;">Баллы и уровни</h2>
 
+            <!-- Circle Progress Widget (iOS style) -->
             <div class="glass-panel" style="padding: 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 15px;">
                 <div class="svg-ring-container">
                     <svg width="140" height="140">
                         <circle class="svg-ring-bg" cx="70" cy="70" r="60" stroke-width="8"></circle>
-                        <circle class="svg-ring-progress" cx="70" cy="70" r="60" stroke-width="8" stroke-dashoffset="62.8"></circle> </svg>
+                        <circle class="svg-ring-progress" cx="70" cy="70" r="60" stroke-width="8" stroke-dashoffset="62.8"></circle> <!-- 1250 / 1500 value -->
+                    </svg>
                     <div style="position: absolute; display: flex; flex-direction: column; align-items: center;">
                         <span style="font-size: 30px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.5px;">1 250</span>
                         <span style="font-size: 11px; color: var(--text-secondary); font-weight: 600;">из 1 500 🌿</span>
@@ -458,6 +466,7 @@ html_content = """<!DOCTYPE html>
                 </div>
             </div>
 
+            <!-- iOS style Levels Roadmap Settings-like UI -->
             <div class="ios-section-header">Дорожная карта званий</div>
             <div class="glass-panel ios-list">
                 <div class="ios-list-item">
@@ -510,6 +519,7 @@ html_content = """<!DOCTYPE html>
                 </div>
             </div>
 
+            <!-- Points Earning Log / History -->
             <div class="ios-section-header">История начислений</div>
             <div class="glass-panel ios-list">
                 <div class="task-item">
@@ -536,6 +546,7 @@ html_content = """<!DOCTYPE html>
             </div>
         </section>
 
+        <!-- Tab 4: Reward Store -->
         <section id="view-store" class="view">
             <h2 style="margin-bottom: 20px;">Магазин наград</h2>
             <div class="store-grid">
@@ -569,6 +580,7 @@ html_content = """<!DOCTYPE html>
             </div>
         </section>
 
+        <!-- Tab 5: Profile -->
         <section id="view-profile" class="view">
             <h2 style="margin-bottom: 20px;">Мой профиль</h2>
             
@@ -609,6 +621,7 @@ html_content = """<!DOCTYPE html>
 
     </main>
 
+    <!-- iOS Glassmorphism Navigation Bottom Bar -->
     <nav class="glass-panel">
         <div class="nav-item active" onclick="switchTab('home')" id="nav-home">
             <span class="nav-icon">🏠</span>
@@ -689,10 +702,3 @@ html_content = """<!DOCTYPE html>
     </script>
 </body>
 </html>
-"""
-
-# Save to the file system
-with open("ekobereg_miniapp_v2.html", "w", encoding="utf-8") as file:
-    file.write(html_content)
-
-print("HTML file successfully created.")
